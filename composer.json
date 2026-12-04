@@ -13,6 +13,7 @@
         "csms",
         "json-schema"
     ],
+    "homepage": "https://github.com/valentindobrica/vampire-energy-ocpp-php",
     "license": "MIT",
     "authors": [
         {
@@ -23,6 +24,10 @@
             "role": "Original author (solution-forest/ocpp-php)"
         }
     ],
+    "support": {
+        "issues": "https://github.com/valentindobrica/vampire-energy-ocpp-php/issues",
+        "source": "https://github.com/valentindobrica/vampire-energy-ocpp-php"
+    },
     "require": {
         "php": "^8.4",
         "justinrainbow/json-schema": "^6.1",
