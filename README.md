@@ -1,5 +1,9 @@
 # OCPP for PHP
 
+[![Packagist](https://img.shields.io/packagist/v/vampire-energy/ocpp-php)](https://packagist.org/packages/vampire-energy/ocpp-php)
+[![Downloads](https://img.shields.io/packagist/dt/vampire-energy/ocpp-php)](https://packagist.org/packages/vampire-energy/ocpp-php)
+[![Tests](https://github.com/valentindobrica/vampire-energy-ocpp-php/actions/workflows/tests.yml/badge.svg)](https://github.com/valentindobrica/vampire-energy-ocpp-php/actions/workflows/tests.yml)
+
 Typed PHP classes for every message of the Open Charge Point Protocol (OCPP-J), generated from the official JSON schemas of **OCPP 1.6**, **OCPP 2.0.1** and **OCPP 2.1**, with JSON schema validation.
 
 Use it to build a **CSMS / Central System** or a **Charging Station / Charge Point**: it checks the messages you receive against OCPP and parses them into typed objects, answers invalid ones with the right CALLERROR, lets you build the messages you send with named arguments, and validates them against the OCPP schemas. It does not open WebSocket connections or keep state; pair it with the WebSocket server or client of your choice.
