@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V21\Enums;
+
+/**
+ * Values of the ChargingProfileKind field of a value in ReportChargingProfilesRequest , RequestStartTransactionRequest , SetChargingProfileRequest.
+ */
+enum ChargingProfileKind: string
+{
+    case Absolute = 'Absolute';
+    case Recurring = 'Recurring';
+    case Relative = 'Relative';
+    case Dynamic = 'Dynamic';
+}

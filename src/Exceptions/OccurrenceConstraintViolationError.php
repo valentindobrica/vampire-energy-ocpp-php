@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\Exceptions;
+
+use VampireEnergy\Ocpp\Messages\CallError;
+
+/**
+ *   Not strict OCPP 1.6 - see OccurenceConstraintViolationError
+ *   Not valid OCPP 2.0.1
+ *  Valid in OCPP 2.1
+ **/
+class OccurrenceConstraintViolationError extends CallError
+{
+    public string $errorCode = 'OccurrenceConstraintViolation';
+
+    public string $errorDescription = 'Payload for Action is syntactically correct but at least one of the fields violates occurence constraints';
+}

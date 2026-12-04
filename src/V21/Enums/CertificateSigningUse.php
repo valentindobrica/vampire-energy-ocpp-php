@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V21\Enums;
+
+/**
+ * Values of the CertificateSigningUse field of a value in CertificateSignedRequest , SignCertificateRequest.
+ */
+enum CertificateSigningUse: string
+{
+    case ChargingStationCertificate = 'ChargingStationCertificate';
+    case V2GCertificate = 'V2GCertificate';
+    case V2G20Certificate = 'V2G20Certificate';
+}

@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V201\Calls;
+
+use VampireEnergy\Ocpp\Messages\Call;
+use VampireEnergy\Ocpp\V201\Enums\CertificateSigningUse;
+
+class SignCertificate extends Call
+{
+    /**
+     * This class does not get 'AdditionalProperties = false' in the schema generation, so it can be extended with arbitrary JSON properties to allow adding custom data.
+     */
+    public ?object $customData = null;
+
+    /**
+     * The Charging Station SHALL send the public key in form of a Certificate Signing Request (CSR) as described in RFC 2986 [22] and then PEM encoded, using the <<signcertificaterequest,SignCertificateRequest>> message.
+     */
+    public string $csr;
+
+    /**
+     * Indicates the type of certificate that is to be signed. When omitted the certificate is to be used for both the 15118 connection (if implemented) and the Charging Station to CSMS connection.
+     */
+    public ?CertificateSigningUse $certificateType = null;
+
+    public function __construct(
+        string $csr,
+        ?object $customData = null,
+        ?CertificateSigningUse $certificateType = null,
+        ?string $uniqueId = null,
+    ) {
+        parent::__construct($uniqueId);
+
+        $this->customData = $customData;
+        $this->csr = $csr;
+        $this->certificateType = $certificateType;
+    }
+}

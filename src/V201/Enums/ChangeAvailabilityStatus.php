@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V201\Enums;
+
+/**
+ * Values of the ChangeAvailabilityStatus field of a value in ChangeAvailabilityResponse.
+ */
+enum ChangeAvailabilityStatus: string
+{
+    case Accepted = 'Accepted';
+    case Rejected = 'Rejected';
+    case Scheduled = 'Scheduled';
+}

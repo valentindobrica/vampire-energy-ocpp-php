@@ -1,0 +1,14 @@
+includes:
+    - phar://phpstan.phar/conf/bleedingEdge.neon
+
+parameters:
+
+    paths:
+        - src
+        - generator
+        - examples
+        - tests
+
+    level: max
+
+    tmpDir: tmp/phpstan

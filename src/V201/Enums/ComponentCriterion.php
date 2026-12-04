@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V201\Enums;
+
+/**
+ * Values of the ComponentCriterion field of a value in GetReportRequest.
+ */
+enum ComponentCriterion: string
+{
+    case Active = 'Active';
+    case Available = 'Available';
+    case Enabled = 'Enabled';
+    case Problem = 'Problem';
+}

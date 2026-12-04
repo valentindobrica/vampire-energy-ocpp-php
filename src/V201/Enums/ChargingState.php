@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V201\Enums;
+
+/**
+ * Values of the ChargingState field of a value in TransactionEventRequest.
+ */
+enum ChargingState: string
+{
+    case Charging = 'Charging';
+    case EVConnected = 'EVConnected';
+    case SuspendedEV = 'SuspendedEV';
+    case SuspendedEVSE = 'SuspendedEVSE';
+    case Idle = 'Idle';
+}

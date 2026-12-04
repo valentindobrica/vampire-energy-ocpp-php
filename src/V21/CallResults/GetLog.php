@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V21\CallResults;
+
+use VampireEnergy\Ocpp\Messages\CallResult;
+use VampireEnergy\Ocpp\V21\Datatypes\StatusInfoType;
+use VampireEnergy\Ocpp\V21\Enums\LogStatus;
+
+class GetLog extends CallResult
+{
+    /**
+     * This field indicates whether the Charging Station was able to accept the request.
+     */
+    public LogStatus $status;
+
+    /**
+     * Element providing more information about the status.
+     */
+    public ?StatusInfoType $statusInfo = null;
+
+    /**
+     * This contains the name of the log file that will be uploaded. This field is not present when no logging information is available.
+     */
+    public ?string $filename = null;
+
+    /**
+     * This class does not get 'AdditionalProperties = false' in the schema generation, so it can be extended with arbitrary JSON properties to allow adding custom data.
+     */
+    public ?object $customData = null;
+
+    public function __construct(
+        string $uniqueId,
+        LogStatus $status,
+        ?StatusInfoType $statusInfo = null,
+        ?string $filename = null,
+        ?object $customData = null,
+    ) {
+        parent::__construct($uniqueId);
+
+        $this->status = $status;
+        $this->statusInfo = $statusInfo;
+        $this->filename = $filename;
+        $this->customData = $customData;
+    }
+}

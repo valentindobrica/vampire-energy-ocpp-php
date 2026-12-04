@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V21\Enums;
+
+/**
+ * Values of the PreconditioningStatus field of a value in TransactionEventRequest.
+ */
+enum PreconditioningStatus: string
+{
+    case Unknown = 'Unknown';
+    case Ready = 'Ready';
+    case NotReady = 'NotReady';
+    case Preconditioning = 'Preconditioning';
+}

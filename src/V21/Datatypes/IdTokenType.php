@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V21\Datatypes;
+
+use VampireEnergy\Ocpp\Attributes\ListOf;
+use VampireEnergy\Ocpp\Datatype;
+
+class IdTokenType extends Datatype
+{
+    /**
+     * @var list<AdditionalInfoType>|null
+     */
+    #[ListOf(AdditionalInfoType::class)]
+    public ?array $additionalInfo = null;
+
+    /**
+     * *(2.1)* IdToken is case insensitive. Might hold the hidden id of an RFID tag, but can for example also contain a UUID.
+     */
+    public string $idToken;
+
+    /**
+     * *(2.1)* Enumeration of possible idToken types. Values defined in Appendix as IdTokenEnumStringType.
+     */
+    public string $type;
+
+    /**
+     * This class does not get 'AdditionalProperties = false' in the schema generation, so it can be extended with arbitrary JSON properties to allow adding custom data.
+     */
+    public ?object $customData = null;
+
+    /**
+     * @param  list<AdditionalInfoType>|null  $additionalInfo
+     */
+    public function __construct(
+        string $idToken,
+        string $type,
+        ?array $additionalInfo = null,
+        ?object $customData = null,
+    ) {
+        $this->additionalInfo = $additionalInfo;
+        $this->idToken = $idToken;
+        $this->type = $type;
+        $this->customData = $customData;
+    }
+}

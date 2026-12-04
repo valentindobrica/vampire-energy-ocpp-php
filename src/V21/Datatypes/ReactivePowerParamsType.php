@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V21\Datatypes;
+
+use VampireEnergy\Ocpp\Datatype;
+
+class ReactivePowerParamsType extends Datatype
+{
+    /**
+     * Only for VoltVar curve: The nominal ac voltage (rms) adjustment to the voltage curve points for Volt-Var curves (percentage).
+     */
+    public ?float $vRef = null;
+
+    /**
+     * Only for VoltVar: Enable/disable autonomous VRef adjustment
+     */
+    public ?bool $autonomousVRefEnable = null;
+
+    /**
+     * Only for VoltVar: Adjustment range for VRef time constant
+     */
+    public ?float $autonomousVRefTimeConstant = null;
+
+    /**
+     * This class does not get 'AdditionalProperties = false' in the schema generation, so it can be extended with arbitrary JSON properties to allow adding custom data.
+     */
+    public ?object $customData = null;
+
+    public function __construct(
+        ?float $vRef = null,
+        ?bool $autonomousVRefEnable = null,
+        ?float $autonomousVRefTimeConstant = null,
+        ?object $customData = null,
+    ) {
+        $this->vRef = $vRef;
+        $this->autonomousVRefEnable = $autonomousVRefEnable;
+        $this->autonomousVRefTimeConstant = $autonomousVRefTimeConstant;
+        $this->customData = $customData;
+    }
+}

@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V16\Enums;
+
+/**
+ * Values of the DiagnosticsStatus field of a value in DiagnosticsStatusNotification.
+ */
+enum DiagnosticsStatus: string
+{
+    case Idle = 'Idle';
+    case Uploaded = 'Uploaded';
+    case UploadFailed = 'UploadFailed';
+    case Uploading = 'Uploading';
+}

@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+namespace VampireEnergy\Ocpp\V21\Calls;
+
+use VampireEnergy\Ocpp\Attributes\ListOf;
+use VampireEnergy\Ocpp\Messages\Send;
+use VampireEnergy\Ocpp\V21\Datatypes\StreamDataElementType;
+
+class NotifyPeriodicEventStream extends Send
+{
+    /**
+     * @var list<StreamDataElementType>
+     */
+    #[ListOf(StreamDataElementType::class)]
+    public array $data;
+
+    /**
+     * Id of stream.
+     */
+    public int $id;
+
+    /**
+     * Number of data elements still pending to be sent.
+     */
+    public int $pending;
+
+    /**
+     * Base timestamp to add to time offset of values.
+     */
+    public string $basetime;
+
+    /**
+     * This class does not get 'AdditionalProperties = false' in the schema generation, so it can be extended with arbitrary JSON properties to allow adding custom data.
+     */
+    public ?object $customData = null;
+
+    /**
+     * @param  list<StreamDataElementType>  $data
+     */
+    public function __construct(
+        array $data,
+        int $id,
+        int $pending,
+        string $basetime,
+        ?object $customData = null,
+        ?string $uniqueId = null,
+    ) {
+        parent::__construct($uniqueId);
+
+        $this->data = $data;
+        $this->id = $id;
+        $this->pending = $pending;
+        $this->basetime = $basetime;
+        $this->customData = $customData;
+    }
+}
